@@ -14,3 +14,39 @@ APP_DEBUG = "true"
 APP_URL = "http://0.0.0.0:5000"
 SESSION_DRIVER = "file"
 CACHE_DRIVER = "file"
+APP_KEY = "base64:H4zA6z40/MhpTcJPOJTzd0EYo2giESK91/Fsrl5vMBI="
+APP_NAME = "Laravel"
+LOG_CHANNEL = "stack"
+LOG_LEVEL = "debug"
+BROADCAST_DRIVER = "log"
+FILESYSTEM_DISK = "local"
+QUEUE_CONNECTION = "sync"
+SESSION_LIFETIME = "120"
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Start application"
+
+[[workflows.workflow]]
+name = "Start application"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cd /home/runner/workspace && php artisan serve --host=0.0.0.0 --port=5000"
+waitForPort = 5000
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[ports]]
+localPort = 5000
+externalPort = 80

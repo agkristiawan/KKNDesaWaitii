@@ -48,7 +48,7 @@ class AirController extends Controller
             'mV' => 'required',
         ]);
 
-        Air::create($validated);
+        Air::create($validate);
         return redirect()->route('dataair.index')->with('Berhasil menyimpan data air!');
     }
 
@@ -97,7 +97,7 @@ class AirController extends Controller
         ]);
 
         $air = Air::findOrFail($id);
-        $air->update($validated);
+        $air->update($validate);
 
         return redirect()->route('dataair.index')->with('Berhasil mengubah data air!');
     }

@@ -5,7 +5,7 @@ body{
 }
 
 #paint-text{
-    background-image:url('../images/mangrove.jpg');
+    background-image:url('/images/mangrove.jpg');
     background-size:cover;
     background-position:center;
     height:100vh;
