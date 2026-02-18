@@ -50,7 +50,10 @@
             "@php artisan serve",
             "npm run dev"
         ],
-        "test": "phpunit",
+        "test": [
+            "Composer\\Config::disableProcessTimeout",
+            "phpunit"
+        ],
         "post-install-cmd": [
             "@php artisan serve"
         ]
