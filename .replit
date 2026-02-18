@@ -1,0 +1,16 @@
+modules = ["php-8.2", "web", "nodejs-20"]
+[agent]
+expertMode = true
+
+[nix]
+channel = "stable-25_05"
+
+[userenv]
+
+[userenv.shared]
+DB_CONNECTION = "pgsql"
+APP_ENV = "local"
+APP_DEBUG = "true"
+APP_URL = "http://0.0.0.0:5000"
+SESSION_DRIVER = "file"
+CACHE_DRIVER = "file"
