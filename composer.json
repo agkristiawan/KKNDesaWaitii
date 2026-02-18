@@ -46,16 +46,9 @@
         "post-create-project-cmd": [
             "@php artisan key:generate --ansi"
         ],
-        "dev": [
-            "@php artisan serve",
-            "npm run dev"
-        ],
         "test": [
             "Composer\\Config::disableProcessTimeout",
             "phpunit"
-        ],
-        "post-install-cmd": [
-            "@php artisan serve"
         ]
     },
     "extra": {
